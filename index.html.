@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pastelink-web</title>
+</head>
+<body>
+  <h1>Pastelink-web</h1>
+  <input id="urlInput" type="url" placeholder="Tempel link di sini..." />
+  <button id="saveBtn">Simpan</button>
+  <ul id="list"></ul>
+
+  <script>
+    const key = "pastelinks";
+    const input = document.getElementById("urlInput");
+    const list = document.getElementById("list");
+    const load = () => JSON.parse(localStorage.getItem(key) || "[]");
+    const render = () => {
+      list.innerHTML = load().map(u => `<li><a href="${u}" target="_blank">${u}</a></li>`).join("");
+    };
+    document.getElementById("saveBtn").onclick = () => {
+      const u = input.value.trim();
+      if (!u) return;
+      const data = load();
+      data.unshift(u);
+      localStorage.setItem(key, JSON.stringify(data));
+      input.value = "";
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>
